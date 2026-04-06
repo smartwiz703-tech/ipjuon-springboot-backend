@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apthome.mapper.UnitMapper">
+
+    <select id="selectBySiteId" resultType="Unit">
+        SELECT u.*, r.name AS resident_name, r.phone AS resident_phone
+        FROM units u
+        LEFT JOIN residents r ON r.unit_id = u.id
+        WHERE u.site_id = #{siteId}
+        <if test="keyword != null and keyword != ''">
+            AND (u.building_code LIKE CONCAT('%',#{keyword},'%')
+              OR u.unit_number   LIKE CONCAT('%',#{keyword},'%')
+              OR r.name          LIKE CONCAT('%',#{keyword},'%'))
+        </if>
+        ORDER BY u.building_code, u.unit_number
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+</mapper>

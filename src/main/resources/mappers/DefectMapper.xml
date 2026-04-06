@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.apthome.mapper.DefectMapper">
+
+    <select id="selectBySiteId" resultType="Defect">
+        SELECT d.*
+        FROM defects d
+        JOIN residents r ON r.id = d.resident_id
+        JOIN units u     ON u.id = r.unit_id
+        WHERE u.site_id = #{siteId}
+        <if test="status != null and status != ''">
+            AND d.status = #{status}
+        </if>
+        ORDER BY d.created_at DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+</mapper>

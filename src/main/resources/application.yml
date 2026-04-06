@@ -1,0 +1,59 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://localhost:3306/ipjuon?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Seoul
+    username: root
+    password: YOUR_MARIADB_PASSWORD
+    driver-class-name: org.mariadb.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 3000ms
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 50MB
+
+# MyBatis 설정
+mybatis:
+  mapper-locations: classpath:mappers/**/*.xml
+  type-aliases-package: com.apthome.entity
+  configuration:
+    map-underscore-to-camel-case: true   # DB: created_at → Java: createdAt 자동 변환
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+server:
+  port: 8080
+
+jwt:
+  secret: YOUR_JWT_SECRET_BASE64_ENCODED_256BIT_KEY_CHANGE_THIS
+  admin-access-token-expiry: 28800000      # 관리자 8시간
+  resident-access-token-expiry: 3600000   # 입주민 1시간
+  refresh-token-expiry: 604800000          # 7일
+
+sms:
+  otp-expiry-seconds: 180
+  api-key: YOUR_SMS_API_KEY
+  sender: "0212345678"
+
+file:
+  upload-dir: ./uploads
+  base-url: http://localhost:8080/uploads
+
+cors:
+  allowed-origins:
+    - http://localhost:5173
+    - http://localhost:5174
+    - https://YOUR_RESIDENT_APP_DOMAIN.com
+    - https://YOUR_ADMIN_DASHBOARD_DOMAIN.com
+
+logging:
+  level:
+    com.apthome: DEBUG
+    org.mybatis: DEBUG
